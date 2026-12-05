@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#041225">
+<!-- The page has two versions, the dark blue and a light one. Before anything is drawn: the
+     viewer's own choice if they made one, otherwise light by day and dark blue by night, by
+     their own clock (07:00 to 19:00 is day). site.js holds the button that switches. -->
+<script>(function () { var p = null; try { p = localStorage.getItem('palette') } catch (e) {} if (p !== 'light' && p !== 'dark') { var h = new Date().getHours(); p = h >= 7 && h < 19 ? 'light' : 'dark' } document.documentElement.dataset.palette = p })()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23041225'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F58A42'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<title>Archive — La Tangoteca</title>
+<meta name="description" content="Bring your music in. Keep it in order. La Tangoteca works with the music you already have, in the folder where it already is. It reads each file, recognises the orchestra, and gives every…">
+</head>
+<body data-space="archive">
+
+<header class="bar">
+  <div class="glass">
+    <div class="wrap bar-in">
+      <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+      <nav class="nav" aria-label="Workspaces">
+        <a href="archive.html">Archive</a>
+        <a href="library.html">Library</a>
+        <a href="tandas.html">Tandas</a>
+        <a href="cortinas.html">Cortinas</a>
+        <a href="queue.html">Queue</a>
+        <a href="deck.html">Deck</a>
+      </nav>
+      <button class="theme" id="theme" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+      <a class="barlink" id="bar-account" href="signin.html">Sign in</a>
+      <a class="btn go small" id="bar-join" href="join.html">Join the testing</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- One workspace of the app: what it is for, then its tools by name, each with a piece of the
+       app's interface drawn again for the page by site.js (never a screenshot). -->
+  <section class="page-head">
+    <div class="wrap">
+      <a class="back" href="index.html#spaces">All workspaces</a>
+      <div class="ws-head">
+        <span class="cap">Archive · 1 of 7</span>
+        <h1>Bring your music in. Keep it in order.</h1>
+        <p class="lede">La Tangoteca works with the music you already have, in the folder where it already is. It reads each file, recognises the orchestra, and gives every song a place. It asks only about what it cannot decide by itself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ws tools-only">
+    <div class="wrap">
+      <div class="tools">
+        <article class="tool">
+          <div class="gfx app" data-g="import"></div>
+          <h3>The import</h3>
+          <p>Point it at a folder. It reads the tags of every file and shows what it found before anything joins your library.</p>
+        </article>
+        <article class="tool">
+          <div class="gfx app" data-g="nontango"></div>
+          <h3>Music that is not tango</h3>
+          <p>One question covers all of it. The usual answer sends it to the Cortinas Library, because that is what plays between <em class="tango">tandas</em>.</p>
+        </article>
+        <article class="tool">
+          <div class="gfx app" data-g="quarantine"></div>
+          <h3>The Quarantine</h3>
+          <p>A song that could be either waits here. Decide once for an artist and the app remembers it for every import that follows.</p>
+        </article>
+        <article class="tool">
+          <div class="gfx app" data-g="quick"></div>
+          <h3>Quick import</h3>
+          <p>For the song you need tonight: drop the file and it is in the library at once. The app keeps its own copy, so it stays when the USB stick leaves.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- The working slice: only this workspace, built and run by site.js on the app's own rules.
+       Nothing plays. -->
+  <section class="ws slice" id="try">
+    <div class="wrap">
+      <div class="ws-head">
+        <span class="cap">Try it</span>
+        <h2>Sort what is waiting.</h2>
+        <p class="lede">This is the Quarantine by itself, working the way it does in the app. These are real names from a real library: some are tango the app does not know yet, some are not tango at all.</p>
+      </div>
+      <ol class="coach" id="coach" aria-live="polite">
+        <li data-step="1"><b>1</b>Send an artist to the Cortinas Library</li>
+        <li data-step="2"><b>2</b>Send one to the Tango Library</li>
+        <li data-step="3"><b>3</b>Undo a decision</li>
+      </ol>
+      <div class="stage app" id="slice-archive">
+        <noscript><p class="fine">This part of the page needs JavaScript.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Other workspaces">
+    <div class="wrap pager-in">
+      <span></span>
+      <a class="next" href="library.html"><span>Next</span><b>Tango Library</b></a>
+    </div>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+    <span>A music library made for tango.</span>
+    <span>Beta 1 · 1.0.0-beta.1</span>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

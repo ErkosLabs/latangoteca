@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#041225">
+<!-- The page has two versions, the dark blue and a light one. Before anything is drawn: the
+     viewer's own choice if they made one, otherwise light by day and dark blue by night, by
+     their own clock (07:00 to 19:00 is day). site.js holds the button that switches. -->
+<script>(function () { var p = null; try { p = localStorage.getItem('palette') } catch (e) {} if (p !== 'light' && p !== 'dark') { var h = new Date().getHours(); p = h >= 7 && h < 19 ? 'light' : 'dark' } document.documentElement.dataset.palette = p })()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23041225'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F58A42'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<!-- Beta 1 1.0.0-beta.1 17 November 2026 146 MB 12 are filled in by site/build.mjs from package.json
+     and the build on disk — a version's name is never typed by hand (departments/release/VERSIONS.md).
+     The head, the bar and the foot are shared parts: site/src/_head.html, _bar.html, _foot.html. -->
+<title>La Tangoteca — a music library made for tango</title>
+<meta name="description" content="La Tangoteca is a music library for tango on the Mac: organised by orchestra, with tandas, cortinas and a DJ mode built for a night of dancing.">
+</head>
+<body data-space="home">
+
+<header class="bar">
+  <div class="glass">
+    <div class="wrap bar-in">
+      <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+      <nav class="nav" aria-label="Workspaces">
+        <a href="archive.html">Archive</a>
+        <a href="library.html">Library</a>
+        <a href="tandas.html">Tandas</a>
+        <a href="cortinas.html">Cortinas</a>
+        <a href="queue.html">Queue</a>
+        <a href="deck.html">Deck</a>
+      </nav>
+      <button class="theme" id="theme" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+      <a class="barlink" id="bar-account" href="signin.html">Sign in</a>
+      <a class="btn go small" id="bar-join" href="join.html">Join the testing</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- The opening screen, in two parts.
+       First the name, presented on its own: the name, one line of colour, what the product is,
+       and the two ways on. Then a night at the milonga: six tandas of real recordings with the
+       cortinas between, drawn the way the app's queue draws them, passing under a playhead that
+       says what is on. A visitor can take the night in hand and drag it. The ribbon is built by
+       site.js; it is a moving picture, so it is hidden from screen readers and the words above
+       it carry the meaning. -->
+  <section class="open">
+    <div class="wrap present">
+      <h1>La Tangoteca</h1>
+      <i class="rule" aria-hidden="true"></i>
+      <p class="sub">The music library made for tango.</p>
+      <p class="lede">I dance tango, and I built the library I wanted for it: your orchestras, your <em class="tango">tandas</em> and your <em class="tango">cortinas</em> in one place, and a DJ mode made for a night of dancing.</p>
+      <div class="acts">
+        <a class="btn go" href="join.html">Join the testing<svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn" href="#spaces">See how it works</a>
+      </div>
+      <p class="fine">Beta 1 · for Apple Silicon Macs, macOS 12 or later · English and Spanish</p>
+    </div>
+
+    <div class="tl">
+      <div class="wrap">
+        <h2 class="tl-title">A night at the milonga</h2>
+        <div class="tl-bar">
+          <div class="legend" aria-label="Tanda colours">
+            <span style="--c: var(--g-tango)"><i></i>tango</span>
+            <span style="--c: var(--g-vals)"><i></i>vals</span>
+            <span style="--c: var(--g-milonga)"><i></i>milonga</span>
+            <span style="--c: var(--g-cortina)"><i></i>cortina</span>
+          </div>
+          <span class="drag-hint" id="drag-hint" aria-hidden="true"><svg viewBox="0 0 22 10" width="22" height="10"><path d="M1 5h20M5 1L1 5l4 4M17 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag the timeline</span>
+        </div>
+      </div>
+      <div class="night-wrap" aria-hidden="true">
+        <div class="night" id="night-box">
+          <div class="night-track" id="night"></div>
+          <div class="night-head"></div>
+        </div>
+        <div class="night-now" id="now"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The app in seven screens, one for each workspace, in the order the work is done.
+       Each screen is the WHOLE window of the program, with that workspace lit and given more
+       room and the rest of the program still around it, dimmed. They stand in depth: the one on
+       show faces the visitor, its neighbours are turned away at either side, and moving from
+       one to the next is a turn through space. The words above and the button under belong to
+       the screen on show. It moves only when the visitor moves it: the names, the arrows, the
+       arrow keys, a click on a neighbour, or a swipe. site.js draws every window from the app's
+       interface (never a screenshot). Without JavaScript the seven texts follow one another,
+       each with its link. -->
+  <section class="tour" id="spaces">
+    <div class="wrap">
+      <div class="tour-tabs" role="tablist" aria-label="Workspaces">
+        <button type="button" role="tab" data-go="archive">Archive</button>
+        <button type="button" role="tab" data-go="library">Tango Library</button>
+        <button type="button" role="tab" data-go="tandas">Tandas</button>
+        <button type="button" role="tab" data-go="cortinas">Cortinas</button>
+        <button type="button" role="tab" data-go="queue">Queue</button>
+        <button type="button" role="tab" data-go="deck">Deck</button>
+        <button type="button" role="tab" data-go="yours">Your workspace</button>
+      </div>
+      <div class="tour-texts">
+        <div class="slide-text" id="space-archive">
+          <span class="cap">1 of 7 · Archive</span>
+          <h2>Bring your music in. Keep it in order.</h2>
+          <p class="lede">La Tangoteca works with the music you already have, in the folder where it already is. It reads each file, recognises the orchestra, and gives every song a place. It asks only about what it cannot decide by itself.</p>
+          <a class="plain" href="archive.html">Everything about the Archive</a>
+        </div>
+        <div class="slide-text" id="space-library">
+          <span class="cap">2 of 7 · Tango Library</span>
+          <h2>Your collection, the way tango is organised.</h2>
+          <p class="lede">A music player sorts by album. Tango is not collected that way: it is collected by orchestra, by singer and by year. The Tango Library starts from there.</p>
+          <a class="plain" href="library.html">Everything about the Tango Library</a>
+        </div>
+        <div class="slide-text" id="space-tandas">
+          <span class="cap">3 of 7 · Tandas</span>
+          <h2>A <em class="tango">tanda</em> is one thing, not four songs.</h2>
+          <p class="lede">In a music player a <em class="tango">tanda</em> is only a few songs that sit together in a playlist. Here it is a thing of its own: it has a name, a colour and a place in the night, and it moves as one block.</p>
+          <a class="plain" href="tandas.html">Everything about Tandas</a>
+        </div>
+        <div class="slide-text" id="space-cortinas">
+          <span class="cap">4 of 7 · Cortinas</span>
+          <h2>The music between <em class="tango">tandas</em>, cut to the length you need.</h2>
+          <p class="lede">A <em class="tango">cortina</em> is rarely played whole. In La Tangoteca the cut is made inside the app, on the waveform, and the original file is never changed.</p>
+          <a class="plain" href="cortinas.html">Everything about Cortinas</a>
+        </div>
+        <div class="slide-text" id="space-queue">
+          <span class="cap">5 of 7 · Queue</span>
+          <h2>The night itself.</h2>
+          <p class="lede">The queue is where the night is built and where it is played. It has two modes: one for listening at home, and one for a room full of dancers.</p>
+          <a class="plain" href="queue.html">Everything about the Queue</a>
+        </div>
+        <div class="slide-text" id="space-deck">
+          <span class="cap">6 of 7 · Deck</span>
+          <h2>The sound, kept even.</h2>
+          <p class="lede">Tango recordings come from many decades and every kind of transfer. One is quiet, the next is loud; one ends at once, the next leaves four seconds of silence. The Deck takes care of that, so the room hears one steady night.</p>
+          <a class="plain" href="deck.html">Everything about the Deck</a>
+        </div>
+        <div class="slide-text" id="space-yours">
+          <span class="cap">7 of 7 · Your workspace</span>
+          <h2>Arranged and coloured your way.</h2>
+          <p class="lede">The app has one look, and you tune it: what each panel shows, how large everything is, and the colours it wears.</p>
+          <a class="plain" href="workspace.html">Everything about your workspace</a>
+        </div>
+      </div>
+    </div>
+    <div class="cover" aria-hidden="true">
+      <div class="screen app" data-space="archive"></div>
+      <div class="screen app" data-space="library"></div>
+      <div class="screen app" data-space="tandas"></div>
+      <div class="screen app" data-space="cortinas"></div>
+      <div class="screen app" data-space="queue"></div>
+      <div class="screen app" data-space="deck"></div>
+      <div class="screen app" data-space="yours"></div>
+    </div>
+    <div class="wrap tour-foot">
+      <button type="button" class="arrow" data-step="-1" aria-label="The workspace before"><svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M16 5H2M6 1L2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="tour-links">
+        <a class="btn go" href="archive.html">Everything about the Archive<svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn go" href="library.html">Everything about the Tango Library<svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn go" href="tandas.html">Everything about Tandas<svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn go" href="cortinas.html">Everything about Cortinas<svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn go" href="queue.html">Everything about the Queue<svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn go" href="deck.html">Everything about the Deck<svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn go" href="workspace.html">Everything about your workspace<svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <button type="button" class="arrow" data-step="1" aria-label="The next workspace"><svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </section>
+
+  <!-- What does not change: the promises the app keeps, and exactly what leaves the Mac. Written
+       from the app's own words (its settings, its feedback window, its patch notes). -->
+  <section class="facts" id="trust">
+    <div class="wrap">
+      <div class="ws-head">
+        <span class="cap">What does not change</span>
+        <h2>Your music stays yours.</h2>
+        <p class="lede">I am one person, not a company with a plan for your data. This is everything the app does with your files and your information.</p>
+      </div>
+      <div class="glass facts-in">
+        <div class="fact">
+          <span class="cap">Your files</span>
+          <h3>Read where they are</h3>
+          <p>The app works with the music already on your Mac. Nothing is moved, renamed or rewritten.</p>
+        </div>
+        <div class="fact">
+          <span class="cap">Your library</span>
+          <h3>Kept on your Mac</h3>
+          <p>Your tandas, favourites and corrections live on your computer. The app works without internet, and an account is optional.</p>
+        </div>
+        <div class="fact">
+          <span class="cap">What leaves your Mac</span>
+          <h3>Only what you send</h3>
+          <p>A feedback report you write goes with your name as you set it in the app, the app's version, your Mac's model, the screen you were on and the song that was playing. A picture of the window and recent logs go with it only if you leave them ticked. Error reports are sent only if you say yes when asked, and carry the same details without a picture. File paths are always taken out, and your library itself never leaves your Mac.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="get" id="join">
+    <div class="wrap">
+      <div class="glass get-in">
+        <div class="get-text">
+          <span class="cap">Closed testing</span>
+          <h2>Join the testing</h2>
+          <p>La Tangoteca is being tested by invitation.</p>
+          <dl class="spec">
+            <dt>Version</dt><dd>Beta 1 (1.0.0-beta.1), built 17 November 2026</dd>
+            <dt>Needs</dt><dd>A Mac with Apple Silicon, macOS 12 or later</dd>
+            <dt>Size</dt><dd>146 MB</dd>
+            <dt>Languages</dt><dd>English, Spanish</dd>
+          </dl>
+        </div>
+        <div class="get-acts">
+          <a class="btn go" href="join.html">Ask for a place<svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p class="fine">Already invited? <a href="signin.html">Sign in</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+    <span>A music library made for tango.</span>
+    <span>Beta 1 · 1.0.0-beta.1</span>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

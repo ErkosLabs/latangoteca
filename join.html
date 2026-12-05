@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#041225">
+<!-- The page has two versions, the dark blue and a light one. Before anything is drawn: the
+     viewer's own choice if they made one, otherwise light by day and dark blue by night, by
+     their own clock (07:00 to 19:00 is day). site.js holds the button that switches. -->
+<script>(function () { var p = null; try { p = localStorage.getItem('palette') } catch (e) {} if (p !== 'light' && p !== 'dark') { var h = new Date().getHours(); p = h >= 7 && h < 19 ? 'light' : 'dark' } document.documentElement.dataset.palette = p })()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23041225'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F58A42'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<title>Join the testing — La Tangoteca</title>
+<meta name="description" content="Ask for a place in the testing of La Tangoteca, a music library for tango on the Mac.">
+</head>
+<body data-space="join" data-page="join">
+
+<header class="bar">
+  <div class="glass">
+    <div class="wrap bar-in">
+      <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+      <nav class="nav" aria-label="Workspaces">
+        <a href="archive.html">Archive</a>
+        <a href="library.html">Library</a>
+        <a href="tandas.html">Tandas</a>
+        <a href="cortinas.html">Cortinas</a>
+        <a href="queue.html">Queue</a>
+        <a href="deck.html">Deck</a>
+      </nav>
+      <button class="theme" id="theme" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+      <a class="barlink" id="bar-account" href="signin.html">Sign in</a>
+      <a class="btn go small" id="bar-join" href="join.html">Join the testing</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Asking for a place. One person reads every request, and the page says so. -->
+  <section class="page-head">
+    <div class="wrap">
+      <div class="ws-head">
+        <span class="cap">Closed testing</span>
+        <h1>Join the testing.</h1>
+        <p class="lede">La Tangoteca is being tested by a small group, by invitation. If you DJ, dance or collect tango and use a Mac, ask for a place.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="formpage">
+    <div class="wrap formpage-in">
+      <div class="terms">
+        <div>
+          <h2>What you get</h2>
+          <p>The app, each new version as it is ready, and a say in what it becomes.</p>
+        </div>
+        <div>
+          <h2>What I ask</h2>
+          <p>Use it with your own music, and tell me what breaks, what is missing and how it feels. There is a Feedback button inside the app for that.</p>
+        </div>
+        <div>
+          <h2>What happens with your details</h2>
+          <p>Your name and email are used to answer you and to open your account. Nothing else. I do not sell them, share them or send you advertising. <a href="index.html#trust">Everything the app does with your information</a>.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <form id="join-form" novalidate>
+          <label for="j-name">Your name</label>
+          <input id="j-name" name="name" type="text" autocomplete="name" required>
+          <label for="j-email">Email</label>
+          <input id="j-email" name="email" type="email" autocomplete="email" required>
+          <label for="j-about">You and tango <span class="optional">optional</span></label>
+          <textarea id="j-about" name="about" rows="4" placeholder="Do you DJ? How large is your collection? Anything you want me to know."></textarea>
+          <p class="formerr" id="join-err" role="alert" hidden></p>
+          <button class="btn go" type="submit">Ask for a place</button>
+          <p class="fine">I read every request myself and answer by email.</p>
+        </form>
+        <div id="join-done" hidden>
+          <h2>Thank you.</h2>
+          <p>Your request is in. I will write to you at <b id="join-to"></b>.</p>
+          <a class="btn" href="index.html">Back to the site</a>
+        </div>
+        <p class="offline" hidden>The way to ask for a place is not open yet.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="aside">Already invited? <a href="signin.html">Sign in or create your account</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+    <span>A music library made for tango.</span>
+    <span>Beta 1 · 1.0.0-beta.1</span>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+<!-- the account service's own library, the site's connection details, and the one place that names a version -->
+<script src="assets/vendor/supabase.js" defer></script>
+<script src="config.js" defer></script>
+<script src="version-name.js" defer></script>
+<script src="account.js" defer></script>
+</body>
+</html>

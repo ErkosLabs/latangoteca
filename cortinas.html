@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#041225">
+<!-- The page has two versions, the dark blue and a light one. Before anything is drawn: the
+     viewer's own choice if they made one, otherwise light by day and dark blue by night, by
+     their own clock (07:00 to 19:00 is day). site.js holds the button that switches. -->
+<script>(function () { var p = null; try { p = localStorage.getItem('palette') } catch (e) {} if (p !== 'light' && p !== 'dark') { var h = new Date().getHours(); p = h >= 7 && h < 19 ? 'light' : 'dark' } document.documentElement.dataset.palette = p })()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23041225'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F58A42'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<title>Cortinas — La Tangoteca</title>
+<meta name="description" content="The music between tandas, cut to the length you need. A cortina is rarely played whole. In La Tangoteca the cut is made inside the app, on the waveform, and the original file is never…">
+</head>
+<body data-space="cortinas">
+
+<header class="bar">
+  <div class="glass">
+    <div class="wrap bar-in">
+      <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+      <nav class="nav" aria-label="Workspaces">
+        <a href="archive.html">Archive</a>
+        <a href="library.html">Library</a>
+        <a href="tandas.html">Tandas</a>
+        <a href="cortinas.html">Cortinas</a>
+        <a href="queue.html">Queue</a>
+        <a href="deck.html">Deck</a>
+      </nav>
+      <button class="theme" id="theme" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+      <a class="barlink" id="bar-account" href="signin.html">Sign in</a>
+      <a class="btn go small" id="bar-join" href="join.html">Join the testing</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- One workspace of the app: what it is for, then its tools by name, each with a piece of the
+       app's interface drawn again for the page by site.js (never a screenshot). -->
+  <section class="page-head">
+    <div class="wrap">
+      <a class="back" href="index.html#spaces">All workspaces</a>
+      <div class="ws-head">
+        <span class="cap">Cortinas · 4 of 7</span>
+        <h1>The music between <em class="tango">tandas</em>, cut to the length you need.</h1>
+        <p class="lede">A <em class="tango">cortina</em> is rarely played whole. In La Tangoteca the cut is made inside the app, on the waveform, and the original file is never changed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ws tools-only">
+    <div class="wrap">
+      <div class="tools">
+        <article class="tool wide">
+          <div class="gfx app" data-g="lab"></div>
+          <h3>The Cortinas Lab</h3>
+          <p>Set where the <em class="tango">cortina</em> starts and where it ends on its waveform, and how it fades. Drag the two brackets above.</p>
+        </article>
+        <article class="tool">
+          <div class="gfx app" data-g="cortlib"></div>
+          <h3>A library of its own</h3>
+          <p>Music that is not tango lives apart from the tango, sorted by artist and album, so it never turns up inside a <em class="tango">tanda</em>.</p>
+        </article>
+        <article class="tool">
+          <div class="gfx app" data-g="cue"></div>
+          <h3>Checked in your headphones</h3>
+          <p>While the room hears the music, the Lab plays in your Cue output. You hear the cut before the dancers do.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- The working slice: only this workspace, built and run by site.js on the app's own rules.
+       Nothing plays. -->
+  <section class="ws slice" id="try">
+    <div class="wrap">
+      <div class="ws-head">
+        <span class="cap">Try it</span>
+        <h2>Cut one yourself.</h2>
+        <p class="lede">This is the Cortinas Lab by itself. The waveform is drawn for this page, not taken from the recording, and nothing plays: it is about how a <em class="tango">cortina</em> is cut.</p>
+      </div>
+      <ol class="coach" id="coach" aria-live="polite">
+        <li data-step="1"><b>1</b>Choose a cortina</li>
+        <li data-step="2"><b>2</b>Drag a bracket to cut it</li>
+        <li data-step="3"><b>3</b>Put it back with Reset to default</li>
+      </ol>
+      <div class="stage app wide-right" id="slice-cortinas">
+        <noscript><p class="fine">This part of the page needs JavaScript.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Other workspaces">
+    <div class="wrap pager-in">
+      <a class="prev" href="tandas.html"><span>Before</span><b>Tandas</b></a>
+      <a class="next" href="queue.html"><span>Next</span><b>Queue</b></a>
+    </div>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+    <span>A music library made for tango.</span>
+    <span>Beta 1 · 1.0.0-beta.1</span>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

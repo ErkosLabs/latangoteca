@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#041225">
+<!-- The page has two versions, the dark blue and a light one. Before anything is drawn: the
+     viewer's own choice if they made one, otherwise light by day and dark blue by night, by
+     their own clock (07:00 to 19:00 is day). site.js holds the button that switches. -->
+<script>(function () { var p = null; try { p = localStorage.getItem('palette') } catch (e) {} if (p !== 'light' && p !== 'dark') { var h = new Date().getHours(); p = h >= 7 && h < 19 ? 'light' : 'dark' } document.documentElement.dataset.palette = p })()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23041225'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F58A42'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<title>Tango Library — La Tangoteca</title>
+<meta name="description" content="Your collection, the way tango is organised. A music player sorts by album. Tango is not collected that way: it is collected by orchestra, by singer and by year. The Tango Library starts from…">
+</head>
+<body data-space="library">
+
+<header class="bar">
+  <div class="glass">
+    <div class="wrap bar-in">
+      <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+      <nav class="nav" aria-label="Workspaces">
+        <a href="archive.html">Archive</a>
+        <a href="library.html">Library</a>
+        <a href="tandas.html">Tandas</a>
+        <a href="cortinas.html">Cortinas</a>
+        <a href="queue.html">Queue</a>
+        <a href="deck.html">Deck</a>
+      </nav>
+      <button class="theme" id="theme" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+      <a class="barlink" id="bar-account" href="signin.html">Sign in</a>
+      <a class="btn go small" id="bar-join" href="join.html">Join the testing</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- One workspace of the app: what it is for, then its tools by name, each with a piece of the
+       app's interface drawn again for the page by site.js (never a screenshot). -->
+  <section class="page-head">
+    <div class="wrap">
+      <a class="back" href="index.html#spaces">All workspaces</a>
+      <div class="ws-head">
+        <span class="cap">Tango Library · 2 of 7</span>
+        <h1>Your collection, the way tango is organised.</h1>
+        <p class="lede">A music player sorts by album. Tango is not collected that way: it is collected by orchestra, by singer and by year. The Tango Library starts from there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ws tools-only">
+    <div class="wrap">
+      <div class="tools">
+        <article class="tool">
+          <div class="gfx app" data-g="orchestras"></div>
+          <h3>By orchestra</h3>
+          <p>Every orchestra in your library has its own place, in sections you can rearrange. Your favourites sit at the top.</p>
+        </article>
+        <article class="tool">
+          <div class="gfx app" data-g="orchpage"></div>
+          <h3>An orchestra's page</h3>
+          <p>Every recording you have of one orchestra, in order of year, and beside it the <em class="tango">tandas</em> you have built with it.</p>
+        </article>
+        <article class="tool">
+          <div class="gfx app" data-g="inspector"></div>
+          <h3>What to listen for</h3>
+          <p>For 34 orchestras the Inspector says how to recognise the sound and what it asks of a dancer. Choose one of the four above.</p>
+        </article>
+        <article class="tool">
+          <div class="gfx app" data-g="trackinfo"></div>
+          <h3>Corrections that never touch the file</h3>
+          <p>A wrong year or a missing singer is fixed in the app and kept beside the song. The file stays exactly as it was, and one button puts the original values back.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- The working slice: only this workspace, built and run by site.js on the app's own rules.
+       Nothing plays. -->
+  <section class="ws slice" id="try">
+    <div class="wrap">
+      <div class="ws-head">
+        <span class="cap">Try it</span>
+        <h2>Walk through it yourself.</h2>
+        <p class="lede">This is the Tango Library by itself, with the four orchestras the app calls The Big Four and a few recordings of each. Nothing here plays: it is about how the collection is laid out.</p>
+      </div>
+      <ol class="coach" id="coach" aria-live="polite">
+        <li data-step="1"><b>1</b>Open another orchestra</li>
+        <li data-step="2"><b>2</b>Narrow the list to one genre</li>
+        <li data-step="3"><b>3</b>Mark a favourite</li>
+      </ol>
+      <div class="stage app three" id="slice-library">
+        <noscript><p class="fine">This part of the page needs JavaScript.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Other workspaces">
+    <div class="wrap pager-in">
+      <a class="prev" href="archive.html"><span>Before</span><b>Archive</b></a>
+      <a class="next" href="tandas.html"><span>Next</span><b>Tandas</b></a>
+    </div>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+    <span>A music library made for tango.</span>
+    <span>Beta 1 · 1.0.0-beta.1</span>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

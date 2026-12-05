@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#041225">
+<!-- The page has two versions, the dark blue and a light one. Before anything is drawn: the
+     viewer's own choice if they made one, otherwise light by day and dark blue by night, by
+     their own clock (07:00 to 19:00 is day). site.js holds the button that switches. -->
+<script>(function () { var p = null; try { p = localStorage.getItem('palette') } catch (e) {} if (p !== 'light' && p !== 'dark') { var h = new Date().getHours(); p = h >= 7 && h < 19 ? 'light' : 'dark' } document.documentElement.dataset.palette = p })()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23041225'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F58A42'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<title>Your account — La Tangoteca</title>
+<meta name="description" content="Your La Tangoteca account.">
+</head>
+<body data-space="account" data-page="account">
+
+<header class="bar">
+  <div class="glass">
+    <div class="wrap bar-in">
+      <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+      <nav class="nav" aria-label="Workspaces">
+        <a href="archive.html">Archive</a>
+        <a href="library.html">Library</a>
+        <a href="tandas.html">Tandas</a>
+        <a href="cortinas.html">Cortinas</a>
+        <a href="queue.html">Queue</a>
+        <a href="deck.html">Deck</a>
+      </nav>
+      <button class="theme" id="theme" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+      <a class="barlink" id="bar-account" href="signin.html">Sign in</a>
+      <a class="btn go small" id="bar-join" href="join.html">Join the testing</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- A tester's account: the download, what to try in this version, the reports they sent and
+       what became of each, their profile, and help. Shown only when signed in; account.js sends
+       anyone else to the sign-in page. "Your plan" is left out for now (Piero, 2026-12-01). -->
+  <section class="page-head">
+    <div class="wrap acct-head">
+      <div class="ws-head">
+        <span class="cap">Your account</span>
+        <h1>Hello, <span id="a-name">…</span>.</h1>
+        <p class="lede">Thank you for testing La Tangoteca. Everything you need is on this page.</p>
+      </div>
+      <span class="tag role" id="a-role">Tester</span>
+    </div>
+  </section>
+
+  <section class="acct">
+    <div class="wrap acct-in">
+      <nav class="acct-nav" aria-label="Your account">
+        <a href="#download">Your download</a>
+        <a href="#try">What to try</a>
+        <a href="#reports">Your reports</a>
+        <a href="#profile">Your profile</a>
+        <a href="#help">Help</a>
+        <a href="#requests" id="nav-requests" hidden>Requests</a>
+        <button type="button" class="linkbtn" id="a-out">Sign out</button>
+      </nav>
+
+      <div class="acct-body">
+        <section class="acct-sec" id="download">
+          <h2>Your download</h2>
+          <div class="dl">
+            <div>
+              <p class="dl-name">La Tangoteca Beta 1</p>
+              <dl class="spec">
+                <dt>Version</dt><dd>1.0.0-beta.1, built 17 November 2026</dd>
+                <dt>Needs</dt><dd>A Mac with Apple Silicon, macOS 12 or later</dd>
+                <dt>Size</dt><dd>146 MB</dd>
+              </dl>
+            </div>
+            <div class="dl-acts">
+              <a class="plainlink" href="help/installing.pdf">How to install</a>
+            </div>
+          </div>
+          <!-- No button yet, on purpose: a build downloaded from a website has to be signed or a Mac
+               refuses it, and the first signed version is the next one. The button comes with it. -->
+          <p class="dl-wait">The download is not on the site yet. It arrives with the next version, the first one a Mac opens with a double-click.</p>
+        </section>
+
+        <section class="acct-sec" id="try">
+          <h2>What to try in Beta 1</h2>
+          <p class="sec-lede">The new things in this version. These are the ones I most want to hear about.</p>
+          <ul class="notes">
+            <li><b>Tutorial.</b> The first time it opens, the app asks how to begin: a guided tour of about ten minutes in 11 chapters, or exploring on your own. It can be repeated whole or by chapter from Settings.</li>
+            <li><b>Feedback.</b> At the bottom of the sidebar (or Shift + Cmd + F): report a problem, an idea, or how a screen felt. "Your reports" shows what became of each. Needs signing in with the invited account.</li>
+            <li><b>Automatic error reports.</b> When something fails, the app can say so by itself: the error, the version, the Mac and logs without file paths. Never a picture, nothing from your library. It asks once; change it in Settings.</li>
+            <li><b>Archive › To sort.</b> Songs by known orchestras that do not say tango, vals or milonga (rancheras, foxtrots…) stay in the Tango Library without a genre. Listen to them there and give each its genre with one click.</li>
+            <li><b>Favourites.</b> The orchestras you pick when importing, or star on their card, get their own section at the top of Orchestras and of the sidebar.</li>
+            <li>Your own equalizer presets: set the bands, name it, "Save as preset".</li>
+            <li>The space bar plays and pauses.</li>
+            <li><b>Quick import (Archive).</b> For a song you need now: drop the file and it is in at once, with no questions. The app keeps its own copy, so it stays when the USB stick leaves. Below it, "Recent imports".</li>
+            <li>Pause between songs (DJ mode, Deck setup). Choose 1 to 5 seconds and the pause is always that: the app measures the silence each file carries and leaves it out. The first time, it goes over the library in the background for a few minutes.</li>
+            <li>The Inspector shows a song's cover when its file has one.</li>
+            <li>Background colour in Settings, beside the opacity.</li>
+            <li>Tandas: right-click for "Add to queue" and "Edit" without entering Creation mode; reorder them by dragging the bracket.</li>
+            <li>Right-click a song in the library: "Track info".</li>
+            <li>The emergency cortina is back on the Deck in DJ mode, beside Normalize. Under DJ Lock it asks to confirm.</li>
+            <li>In this folder: the User Manual and an illustrated install guide (in English for now).</li>
+          </ul>
+          <h3>Known in this version</h3>
+          <ul class="notes plain">
+            <li>In Listening mode the new engine does not crossfade between tracks yet.</li>
+          </ul>
+        </section>
+
+        <section class="acct-sec" id="reports">
+          <h2>Your reports</h2>
+          <p class="sec-lede">Everything you sent from the app, and what became of each.</p>
+          <div id="a-reports" class="reports"></div>
+        </section>
+
+        <section class="acct-sec" id="profile">
+          <h2>Your profile</h2>
+          <form id="name-form" class="inline" novalidate>
+            <label for="p-name">Your name</label>
+            <div class="inrow"><input id="p-name" name="name" type="text" autocomplete="name"><button class="btn small" type="submit">Save</button></div>
+            <p class="formok" id="name-ok" role="status" hidden></p>
+          </form>
+          <div class="field"><span class="flabel">Email</span><span id="p-email">…</span></div>
+          <form id="pass-form" class="inline" novalidate>
+            <label for="p-pass">New password</label>
+            <div class="inrow"><input id="p-pass" name="password" type="password" autocomplete="new-password" minlength="8"><button class="btn small" type="submit">Change</button></div>
+            <p class="formerr" id="pass-err" role="alert" hidden></p>
+            <p class="formok" id="pass-ok" role="status" hidden></p>
+          </form>
+        </section>
+
+        <section class="acct-sec" id="help">
+          <h2>Help</h2>
+          <ul class="helplist">
+            <li><a href="help/user-manual.pdf"><b>User Manual</b><span>Every part of the app, with pictures. PDF, in English.</span></a></li>
+            <li><a href="help/installing.pdf"><b>Installing La Tangoteca on a Mac</b><span>Step by step, with pictures. PDF, in English.</span></a></li>
+            <li><span class="nolink"><b>Sending feedback</b><span>Inside the app, Feedback is at the bottom of the sidebar, or press Shift + Cmd + F. Say what broke, what you would like, or how a screen felt.</span></span></li>
+          </ul>
+        </section>
+
+        <!-- Only the developer's account sees this part: who asked for a place. Approve puts their
+             email on the invited list; "Write to them" opens a ready email. The database refuses
+             both the list and the decision to anyone else. -->
+        <section class="acct-sec" id="requests" hidden>
+          <h2>Requests</h2>
+          <p class="sec-lede">People who asked for a place in the testing. Only you see this.</p>
+          <p class="formerr" id="req-err" role="alert" hidden></p>
+          <div id="a-requests" class="requests"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+    <span>A music library made for tango.</span>
+    <span>Beta 1 · 1.0.0-beta.1</span>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+<!-- the account service's own library, the site's connection details, and the one place that names a version -->
+<script src="assets/vendor/supabase.js" defer></script>
+<script src="config.js" defer></script>
+<script src="version-name.js" defer></script>
+<script src="account.js" defer></script>
+</body>
+</html>

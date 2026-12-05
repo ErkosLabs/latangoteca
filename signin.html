@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#041225">
+<!-- The page has two versions, the dark blue and a light one. Before anything is drawn: the
+     viewer's own choice if they made one, otherwise light by day and dark blue by night, by
+     their own clock (07:00 to 19:00 is day). site.js holds the button that switches. -->
+<script>(function () { var p = null; try { p = localStorage.getItem('palette') } catch (e) {} if (p !== 'light' && p !== 'dark') { var h = new Date().getHours(); p = h >= 7 && h < 19 ? 'light' : 'dark' } document.documentElement.dataset.palette = p })()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23041225'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F58A42'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<title>Sign in — La Tangoteca</title>
+<meta name="description" content="Sign in to your La Tangoteca account.">
+</head>
+<body data-space="signin" data-page="signin">
+
+<header class="bar">
+  <div class="glass">
+    <div class="wrap bar-in">
+      <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+      <nav class="nav" aria-label="Workspaces">
+        <a href="archive.html">Archive</a>
+        <a href="library.html">Library</a>
+        <a href="tandas.html">Tandas</a>
+        <a href="cortinas.html">Cortinas</a>
+        <a href="queue.html">Queue</a>
+        <a href="deck.html">Deck</a>
+      </nav>
+      <button class="theme" id="theme" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+      <a class="barlink" id="bar-account" href="signin.html">Sign in</a>
+      <a class="btn go small" id="bar-join" href="join.html">Join the testing</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Signing in, creating the account you were invited to, or asking for a new password. The
+       account is the same one the app uses. -->
+  <section class="page-head">
+    <div class="wrap">
+      <div class="ws-head">
+        <span class="cap">Your account</span>
+        <h1 id="si-title">Sign in.</h1>
+        <p class="lede" id="si-lede">The same account you use in the app.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="formpage">
+    <div class="wrap formpage-in single">
+      <div class="card">
+        <div class="seg wide" role="tablist" aria-label="Sign in or create an account">
+          <button type="button" role="tab" class="segb on" data-mode="in" aria-selected="true">Sign in</button>
+          <button type="button" role="tab" class="segb" data-mode="up" aria-selected="false">Create account</button>
+        </div>
+
+        <form id="si-form" novalidate>
+          <label for="s-email">Email</label>
+          <input id="s-email" name="email" type="email" autocomplete="username" required>
+          <div class="pwrow">
+            <label for="s-pass">Password</label>
+            <button type="button" class="linkbtn" id="s-show" aria-pressed="false">Show</button>
+          </div>
+          <input id="s-pass" name="password" type="password" autocomplete="current-password" required>
+          <p class="hint" id="si-hint" hidden>Use the email you were invited with. At least eight characters for the password.</p>
+          <p class="formerr" id="si-err" role="alert" hidden></p>
+          <p class="formok" id="si-ok" role="status" hidden></p>
+          <button class="btn go" type="submit" id="si-submit">Sign in</button>
+          <button type="button" class="linkbtn" id="si-forgot">Forgot your password?</button>
+        </form>
+
+        <form id="reset-form" novalidate hidden>
+          <label for="r-email">Email</label>
+          <input id="r-email" name="email" type="email" autocomplete="username" required>
+          <p class="formok" id="reset-ok" role="status" hidden></p>
+          <button class="btn go" type="submit">Send me a link</button>
+          <button type="button" class="linkbtn" id="reset-back">Back to sign in</button>
+        </form>
+        <form id="new-form" novalidate hidden>
+          <label for="n-pass">New password</label>
+          <input id="n-pass" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <p class="hint">At least eight characters.</p>
+          <p class="formerr" id="new-err" role="alert" hidden></p>
+          <button class="btn go" type="submit">Save and sign in</button>
+        </form>
+        <p class="offline" hidden>Accounts on the website are not open yet. Your account works in the app.</p>
+      </div>
+      <p class="aside">Not invited yet? <a href="join.html">Ask for a place</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><i></i>La Tangoteca</a>
+    <span>A music library made for tango.</span>
+    <span>Beta 1 · 1.0.0-beta.1</span>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+<!-- the account service's own library, the site's connection details, and the one place that names a version -->
+<script src="assets/vendor/supabase.js" defer></script>
+<script src="config.js" defer></script>
+<script src="version-name.js" defer></script>
+<script src="account.js" defer></script>
+</body>
+</html>
