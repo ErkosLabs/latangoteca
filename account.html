@@ -64,49 +64,58 @@
       </nav>
 
       <div class="acct-body">
-        <section class="acct-sec" id="download">
+        <!-- The installer is not a file of this website: the site's pages are public, and a file
+             among them could be fetched by anyone with its address. It is kept in the account
+             service's private store, which answers only a signed-in person whose email is on the
+             invited list (supabase/downloads.sql). The page fetches it in pieces with that
+             person's own session and checks each piece before handing over one file. -->
+        <section class="acct-sec" id="download" data-version="1.0.0-beta.1.5">
           <h2>Your download</h2>
           <div class="dl">
             <div>
-              <p class="dl-name">La Tangoteca Beta 1</p>
+              <p class="dl-name">La Tangoteca Beta 1.5</p>
               <dl class="spec">
-                <dt>Version</dt><dd>1.0.0-beta.1, built 17 November 2026</dd>
+                <dt>Version</dt><dd>1.0.0-beta.1.5, built 8 December 2026</dd>
                 <dt>Needs</dt><dd>A Mac with Apple Silicon, macOS 12 or later</dd>
-                <dt>Size</dt><dd>146 MB</dd>
+                <dt>Size</dt><dd>147 MB</dd>
               </dl>
             </div>
             <div class="dl-acts">
+              <button type="button" class="btn go" id="dl-go" hidden>Download Beta 1.5</button>
               <a class="plainlink" href="help/installing.pdf">How to install</a>
             </div>
           </div>
-          <!-- No button yet, on purpose: a build downloaded from a website has to be signed or a Mac
-               refuses it, and the first signed version is the next one. The button comes with it. -->
-          <p class="dl-wait">The download is not on the site yet. It arrives with the next version, the first one a Mac opens with a double-click.</p>
+          <div class="dl-run" id="dl-run" hidden>
+            <div class="dl-track" id="dl-track" role="progressbar" aria-label="Download" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="dl-fill"></span></div>
+            <div class="dl-line"><span id="dl-count" aria-live="off"></span><button type="button" class="linkbtn" id="dl-stop">Cancel</button></div>
+          </div>
+          <p class="dl-done" id="dl-done" role="status" hidden></p>
+          <p class="formerr" id="dl-err" role="alert" hidden></p>
+          <p class="dl-wait" id="dl-wait">Looking for your download…</p>
         </section>
 
         <section class="acct-sec" id="try">
-          <h2>What to try in Beta 1</h2>
+          <h2>What to try in Beta 1.5</h2>
           <p class="sec-lede">The new things in this version. These are the ones I most want to hear about.</p>
           <ul class="notes">
-            <li><b>Tutorial.</b> The first time it opens, the app asks how to begin: a guided tour of about ten minutes in 11 chapters, or exploring on your own. It can be repeated whole or by chapter from Settings.</li>
-            <li><b>Feedback.</b> At the bottom of the sidebar (or Shift + Cmd + F): report a problem, an idea, or how a screen felt. "Your reports" shows what became of each. Needs signing in with the invited account.</li>
-            <li><b>Automatic error reports.</b> When something fails, the app can say so by itself: the error, the version, the Mac and logs without file paths. Never a picture, nothing from your library. It asks once; change it in Settings.</li>
-            <li><b>Archive › To sort.</b> Songs by known orchestras that do not say tango, vals or milonga (rancheras, foxtrots…) stay in the Tango Library without a genre. Listen to them there and give each its genre with one click.</li>
-            <li><b>Favourites.</b> The orchestras you pick when importing, or star on their card, get their own section at the top of Orchestras and of the sidebar.</li>
-            <li>Your own equalizer presets: set the bands, name it, "Save as preset".</li>
-            <li>The space bar plays and pauses.</li>
-            <li><b>Quick import (Archive).</b> For a song you need now: drop the file and it is in at once, with no questions. The app keeps its own copy, so it stays when the USB stick leaves. Below it, "Recent imports".</li>
-            <li>Pause between songs (DJ mode, Deck setup). Choose 1 to 5 seconds and the pause is always that: the app measures the silence each file carries and leaves it out. The first time, it goes over the library in the background for a few minutes.</li>
-            <li>The Inspector shows a song's cover when its file has one.</li>
-            <li>Background colour in Settings, beside the opacity.</li>
-            <li>Tandas: right-click for "Add to queue" and "Edit" without entering Creation mode; reorder them by dragging the bracket.</li>
-            <li>Right-click a song in the library: "Track info".</li>
-            <li>The emergency cortina is back on the Deck in DJ mode, beside Normalize. Under DJ Lock it asks to confirm.</li>
-            <li>In this folder: the User Manual and an illustrated install guide (in English for now).</li>
+            <li>The Library: a third place, for music that is neither tango nor a cortina. Archive › Sort moves many songs at once between the four places.</li>
+            <li>Cue: a second Deck and a second queue, heard in your headphones. The Room | Cue switch (key C) changes the Deck and the queue. The headphones on a song's row play it in the Cue.</li>
+            <li>The Cortinas Lab is heard through the Cue, never through the room's Deck.</li>
+            <li>If the Cue and the room use the same output, starting one stops the other. With DJ Lock on and the same output, the Cue is off.</li>
+            <li>Hints: a small window that says what is special about the part of the app you are in. It replaces the guided tour, which is gone.</li>
+            <li>A song can keep its own equalizer setting.</li>
+            <li>Normalize shows how far it moves the song that is playing.</li>
+            <li>Creation mode: the Library, the Tandas, the queue and the Deck at once. Songs in the queue can be dragged into a tanda too.</li>
+            <li>Playlists: right-click a song, "Add to playlist…", with a search box and "Create new playlist". A creation mode for playlists, with the name at the top to change it.</li>
+            <li>Recording the night: the mark in the queue says what is noted, and a click opens its menu (record, name the night, end it, discard it). The Set Log is open.</li>
+            <li>Settings: background blur, the Cue's colour and DJ Lock's colour.</li>
+            <li>The Tango Library's columns (year, BPM, genre…) can be dragged into another order.</li>
+            <li>A song that lacks a label (orchestra, year or genre) carries a mark that says which.</li>
+            <li>The like button is back on the Deck (not under DJ Lock) and is on the Cue Deck.</li>
           </ul>
           <h3>Known in this version</h3>
           <ul class="notes plain">
-            <li>In Listening mode the new engine does not crossfade between tracks yet.</li>
+            <li>Nothing is listed for this version.</li>
           </ul>
         </section>
 
@@ -160,7 +169,7 @@
   <div class="wrap foot-in">
     <a class="brand" href="index.html"><i></i>La Tangoteca</a>
     <span>A music library made for tango.</span>
-    <span>Beta 1 · 1.0.0-beta.1</span>
+    <span>Beta 1.5 · 1.0.0-beta.1.5</span>
   </div>
 </footer>
 

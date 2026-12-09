@@ -31,6 +31,9 @@
   // preview must still point at the real site
   const publicUrl = file => (window.TANGOTECA && window.TANGOTECA.site ? new URL(file, window.TANGOTECA.site).href : here(file))
 
+  // a piece's fingerprint (SHA-256), as the list of pieces writes it
+  const fingerprint = async buffer => [...new Uint8Array(await crypto.subtle.digest('SHA-256', buffer))].map(b => b.toString(16).padStart(2, '0')).join('')
+
   /* ── the calls: sample ── */
   const wait = () => new Promise(r => setTimeout(r, 350)) // long enough to see the button answer
   const sample = SAMPLE && (() => {
@@ -55,6 +58,27 @@
       async signOut() { flag(false) },
       async requests() { return SAMPLE.requests ?? [] },
       async decide(id, approve) { await wait(); const r = (SAMPLE.requests ?? []).find(x => x.id === id); if (r) r.status = approve ? 'approved' : 'set_aside' },
+      // the sample's download: four small made-up pieces with true fingerprints, so the page walks
+      // the same road it walks with the real file. ?sample=1&nofile=1 shows the account before a
+      // version has been put up; &badpiece=1 a piece that arrives damaged.
+      async release(version) {
+        await wait()
+        if (/[?&]nofile=1/.test(location.search)) return null
+        const parts = []
+        sample.pieces = {}
+        for (let n = 1; n <= 4; n++) {
+          const bytes = crypto.getRandomValues(new Uint8Array(48 * 1024))
+          const name = `${version}.part${n}`
+          sample.pieces[name] = bytes
+          parts.push({ name, size: 36.6e6, real: bytes.length, sha256: await fingerprint(bytes.buffer) })
+        }
+        return { version, file: 'La Tangoteca (sample).dmg', size: 146.3e6, parts }
+      },
+      async piece(part, onBytes, signal) {
+        const bytes = sample.pieces[part.name]
+        for (let i = 1; i <= 12; i++) { await new Promise(r => setTimeout(r, 140)); if (signal.aborted) throw new DOMException('stopped', 'AbortError'); onBytes(part.size / 12) }
+        return /[?&]badpiece=1/.test(location.search) && part.name.endsWith('part3') ? bytes.slice(1).buffer : bytes.buffer
+      },
       onRecovery() {},
     }
   })()
@@ -110,6 +134,32 @@
       async signOut() { await sb.auth.signOut(); flag(false) },
       async requests() { return must(await sb.from('join_requests').select('id, name, email, about, status, created_at').order('created_at', { ascending: false })) ?? [] },
       async decide(id, approve) { must(await sb.rpc('decide_request', { p_id: id, p_approve: approve })) },
+      // The download. The store answers only a signed-in person whose email is on the invited list
+      // (supabase/downloads.sql); to anyone else a file that exists and a file that does not look
+      // the same, on purpose. The list of pieces is asked for first: no list, no download yet.
+      async release(version) {
+        const { data, error } = await sb.storage.from('releases').download(`${version}.json`)
+        if (error || !data) return null
+        try { const list = JSON.parse(await data.text()); return list && list.version === version && Array.isArray(list.parts) && list.parts.length ? list : null } catch { return null }
+      },
+      // one piece, asked for with the person's own session (never a link that could be passed on)
+      async piece(part, onBytes, signal) {
+        const token = (await sb.auth.getSession()).data.session?.access_token
+        if (!token) throw new Error('You are signed out. Sign in again to download.')
+        let res
+        try { res = await fetch(`${window.TANGOTECA.url}/storage/v1/object/authenticated/releases/${encodeURIComponent(part.name)}`, { headers: { Authorization: `Bearer ${token}`, apikey: window.TANGOTECA.key }, cache: 'no-store', signal }) }
+        catch (err) { if (err.name === 'AbortError') throw err; throw new Error('The connection dropped. Check it and try again.') }
+        if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? 'You are signed out. Sign in again to download.' : 'The download could not be fetched just now. Try again in a moment.')
+        if (!res.body || !res.body.getReader) { const all = await res.arrayBuffer(); onBytes(all.byteLength); return all }
+        const reader = res.body.getReader(), chunks = []
+        let got = 0
+        try { for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; onBytes(value.length) } }
+        catch (err) { if (err.name === 'AbortError') throw err; throw new Error('The connection dropped. Check it and try again.') }
+        const all = new Uint8Array(got)
+        let at = 0
+        for (const c of chunks) { all.set(c, at); at += c.length }
+        return all.buffer
+      },
       onRecovery(run) { sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') run() }) },
     }
   })()
@@ -216,6 +266,56 @@
     guard($('name-form'), null, async d => { await api.saveName(d.name.trim()); $('a-name').textContent = d.name.trim() || me.email.split('@')[0]; say($('name-ok'), 'Saved.') })
     guard($('pass-form'), $('pass-err'), async d => { say($('pass-ok'), ''); await api.changePassword(d.password); $('pass-form').reset(); say($('pass-ok'), 'Your password is changed.') })
     $('a-out').addEventListener('click', async () => { await api.signOut(); location.href = keep('signin.html') })
+
+    /* the download: found, fetched piece by piece, each piece checked, then handed over as one
+       file. Nothing is kept by the page: a download that is stopped starts again from the top. */
+    ;(async () => {
+      const sec = $('download'), go = $('dl-go'), run = $('dl-run'), fill = $('dl-fill'), track = $('dl-track'), count = $('dl-count'), done = $('dl-done'), err = $('dl-err'), waitLine = $('dl-wait')
+      let list = null
+      try { list = await api.release(sec.dataset.version) } catch { list = null }
+      if (!list) { waitLine.textContent = 'This version is not here to download yet.'; return }
+      show(waitLine, false); show(go)
+      const mb = n => Math.round(n / 1e6)
+      let stop = null
+      const progress = got => {
+        const part = Math.min(1, got / list.size)
+        fill.style.width = `${(part * 100).toFixed(1)}%`
+        track.setAttribute('aria-valuenow', String(Math.round(part * 100)))
+        count.textContent = `${mb(Math.min(got, list.size))} of ${mb(list.size)} MB`
+      }
+      const leaving = e => { e.preventDefault(); e.returnValue = '' } // the browser asks before a download in flight is thrown away
+      go.addEventListener('click', async () => {
+        say(err, ''); say(done, ''); go.disabled = true; show(run); progress(0)
+        stop = new AbortController()
+        addEventListener('beforeunload', leaving)
+        try {
+          const pieces = []
+          let got = 0
+          for (const part of list.parts) {
+            // a piece that arrives damaged is asked for once more before giving up
+            let buffer = null
+            for (let attempt = 0; attempt < 2 && !buffer; attempt++) {
+              const before = got
+              const bytes = await api.piece(part, n => { got += n; progress(got) }, stop.signal)
+              if (await fingerprint(bytes) === part.sha256) buffer = bytes; else { got = before; progress(got) }
+            }
+            if (!buffer) throw new Error('The file did not arrive whole, so it was not saved. Try again.')
+            pieces.push(new Blob([buffer]))
+          }
+          count.textContent = 'Checked. Saving…'
+          const file = new Blob(pieces, { type: 'application/x-apple-diskimage' })
+          const link = el('a'); link.href = URL.createObjectURL(file); link.download = list.file
+          document.body.append(link); link.click(); link.remove()
+          setTimeout(() => URL.revokeObjectURL(link.href), 120000)
+          show(run, false)
+          say(done, `${list.file} is saved where your browser keeps downloads. Open it, drag La Tangoteca to Applications, and open it from there.`)
+        } catch (e) {
+          show(run, false)
+          if (e.name !== 'AbortError') say(err, e.message || 'The download did not finish. Try again.')
+        } finally { removeEventListener('beforeunload', leaving); stop = null; go.disabled = false }
+      })
+      $('dl-stop').addEventListener('click', () => stop?.abort())
+    })()
 
     /* the developer's part: who asked for a place, and the two things to do about each. Testers
        never see it, and the database refuses these calls from anyone who is not the developer. */

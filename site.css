@@ -651,6 +651,17 @@ button.play:hover { background: color-mix(in srgb, var(--am) 16%, transparent); 
 .dl-acts { display: grid; gap: 12px; justify-items: start; }
 .plainlink { font-size: 14.5px; }
 .dl-wait { margin-top: 18px; font-size: 15px; color: var(--t3); max-width: 40em; }
+/* the download as it comes: one thin line that fills, and the count beside the way out */
+.dl-acts .btn { cursor: pointer; border-style: solid; }
+.dl-acts .btn:disabled { opacity: .45; cursor: default; }
+.dl-run { margin-top: 22px; display: grid; gap: 10px; max-width: 40em; }
+.dl-run[hidden] { display: none; }
+.dl-track { height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.dl-track span { display: block; height: 100%; width: 0; background: var(--am); transition: width .25s linear; }
+.dl-line { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 14.5px; color: var(--t3); font-variant-numeric: tabular-nums; }
+.dl-done { margin-top: 18px; font-size: 15px; color: var(--t2); max-width: 40em; }
+#dl-err { margin-top: 18px; max-width: 40em; }
+@media (prefers-reduced-motion: reduce) { .dl-track span { transition: none; } }
 .notes { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
 .notes li { position: relative; padding-left: 18px; font-size: 15.5px; color: var(--t2); }
 .notes li::before { content: ''; position: absolute; left: 0; top: .72em; width: 7px; height: 1px; background: var(--am); }

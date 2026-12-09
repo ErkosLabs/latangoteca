@@ -22,6 +22,7 @@
  *
  *   1.0.0-beta.3   → Beta 3          0.1.0-beta.7 → Alpha 7
  *   1.0.0          → 1.0             0.1.0-beta   → Alpha 0
+ *   1.0.0-beta.1.5 → Beta 1.5        (a build between two: 2026-12-08)
  *   1.1.0-beta.2   → 1.1 Beta 2      beta.7       → Alpha 7   (the short form
  *                                    the first era stored as a report's "fixed in")
  */
@@ -30,7 +31,8 @@ function versionName(version) {
   let m
   if ((m = /^0\.1\.0-beta(?:\.(\d+))?$/.exec(s))) return `Alpha ${m[1] ?? 0}`
   if ((m = /^beta\.(\d+)$/.exec(s))) return `Alpha ${m[1]}`
-  if ((m = /^(\d+)\.(\d+)\.(\d+)(?:-([a-z]+)\.(\d+))?$/i.exec(s))) {
+  // the number after the word may carry a point: 1.0.0-beta.1.5 is Beta 1.5, a build between Beta 1 and Beta 2
+  if ((m = /^(\d+)\.(\d+)\.(\d+)(?:-([a-z]+)\.(\d+(?:\.\d+)?))?$/i.exec(s))) {
     const [, a, b, c, kind, n] = m
     const base = c === '0' ? `${a}.${b}` : `${a}.${b}.${c}`
     if (!kind) return base
