@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- What this page may load and run, written by site/build.mjs: its own files, the one short
+     script below (by its fingerprint), and the account service. Nothing else runs here, so a
+     string that slipped into the page could not become a script. The first line of that script
+     refuses to show the page inside another site's frame. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r0nLtgNK3DSBBENdQfOCBfvetkKQuWjWK122AFoESBk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://kgjxzccgzehsadchpvzp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#041225">
 <!-- The page has two versions, the dark blue and a light one. Before anything is drawn: the
      viewer's own choice if they made one, otherwise light by day and dark blue by night, by
      their own clock (07:00 to 19:00 is day). site.js holds the button that switches. -->
-<script>(function () { var p = null; try { p = localStorage.getItem('palette') } catch (e) {} if (p !== 'light' && p !== 'dark') { var h = new Date().getHours(); p = h >= 7 && h < 19 ? 'light' : 'dark' } document.documentElement.dataset.palette = p })()</script>
+<script>(function () { if (window.top !== window.self) { document.documentElement.style.display = 'none'; return } var p = null; try { p = localStorage.getItem('palette') } catch (e) {} if (p !== 'light' && p !== 'dark') { var h = new Date().getHours(); p = h >= 7 && h < 19 ? 'light' : 'dark' } document.documentElement.dataset.palette = p })()</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23041225'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F58A42'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="site.css">
 <title>Your account — La Tangoteca</title>
@@ -69,19 +74,19 @@
              service's private store, which answers only a signed-in person whose email is on the
              invited list (supabase/downloads.sql). The page fetches it in pieces with that
              person's own session and checks each piece before handing over one file. -->
-        <section class="acct-sec" id="download" data-version="1.0.0-beta.1.5">
+        <section class="acct-sec" id="download" data-version="1.0.0-beta.2">
           <h2>Your download</h2>
           <div class="dl">
             <div>
-              <p class="dl-name">La Tangoteca Beta 1.5</p>
+              <p class="dl-name">La Tangoteca Beta 2</p>
               <dl class="spec">
-                <dt>Version</dt><dd>1.0.0-beta.1.5, built 8 December 2026</dd>
+                <dt>Version</dt><dd>1.0.0-beta.2, built 9 December 2026</dd>
                 <dt>Needs</dt><dd>A Mac with Apple Silicon, macOS 12 or later</dd>
-                <dt>Size</dt><dd>147 MB</dd>
+                <dt>Size</dt><dd>144 MB</dd>
               </dl>
             </div>
             <div class="dl-acts">
-              <button type="button" class="btn go" id="dl-go" hidden>Download Beta 1.5</button>
+              <button type="button" class="btn go" id="dl-go" hidden>Download Beta 2</button>
               <a class="plainlink" href="help/installing.pdf">How to install</a>
             </div>
           </div>
@@ -95,27 +100,32 @@
         </section>
 
         <section class="acct-sec" id="try">
-          <h2>What to try in Beta 1.5</h2>
+          <h2>What to try in Beta 2</h2>
           <p class="sec-lede">The new things in this version. These are the ones I most want to hear about.</p>
           <ul class="notes">
-            <li>The Library: a third place, for music that is neither tango nor a cortina. Archive › Sort moves many songs at once between the four places.</li>
-            <li>Cue: a second Deck and a second queue, heard in your headphones. The Room | Cue switch (key C) changes the Deck and the queue. The headphones on a song's row play it in the Cue.</li>
-            <li>The Cortinas Lab is heard through the Cue, never through the room's Deck.</li>
+            <li><b>The Archive is one list.</b> At the top you choose what to see: Needs attention, Quarantine, Repeated or All music. A chosen song is fixed in the Archive's inspector (orchestra, genre, year and where it lives); several ticked songs get an orchestra, a genre or a place together.</li>
+            <li><b>Repeated songs.</b> Songs with the same orchestra, title and singer. "Compare by sound" says which are one recording; then you keep the one you want, or keep them all. What you hide can be brought back.</li>
+            <li>Import is a space of its own, with Import and Quick import.</li>
+            <li><b>The mark on a song that lacks something.</b> It says what is missing as soon as the pointer is on it, and a click takes you to that song in the Archive.</li>
+            <li>Every song can be edited in its info window. That includes the Library's songs and cortinas; the file is never touched.</li>
+            <li><b>The Library: a third place.</b> It holds the music that is neither tango nor a cortina.</li>
+            <li><b>Cue: a second Deck and a second queue.</b> They are heard in your headphones. The Room | Cue switch (key C) changes the Deck and the queue; the headphones on a song's row play it in the Cue. The Cortinas Lab is heard through the Cue.</li>
             <li>If the Cue and the room use the same output, starting one stops the other. With DJ Lock on and the same output, the Cue is off.</li>
-            <li>Hints: a small window that says what is special about the part of the app you are in. It replaces the guided tour, which is gone.</li>
-            <li>A song can keep its own equalizer setting.</li>
-            <li>Normalize shows how far it moves the song that is playing.</li>
-            <li>Creation mode: the Library, the Tandas, the queue and the Deck at once. Songs in the queue can be dragged into a tanda too.</li>
-            <li>Playlists: right-click a song, "Add to playlist…", with a search box and "Create new playlist". A creation mode for playlists, with the name at the top to change it.</li>
-            <li>Recording the night: the mark in the queue says what is noted, and a click opens its menu (record, name the night, end it, discard it). The Set Log is open.</li>
+            <li>Both Decks have their settings button, larger. The Cue's chooses its output and Normalize.</li>
+            <li><b>Playlists can be kept in named sections.</b> Sections and the playlists between them are moved by dragging.</li>
+            <li><b>Hints: a small window.</b> It says what is special about the part of the app you are in.</li>
+            <li>A song can keep its own equalizer setting. Normalize shows how far it moves the song that is playing.</li>
+            <li>Creation mode: the Library, the Tandas, the queue and the Deck at once. Playlists have one too.</li>
+            <li><b>Playlists from a right-click.</b> "Add to playlist…" has a search box and "Create new playlist".</li>
+            <li>Recording the night: a click on the mark in the queue opens its menu. The Set Log is open.</li>
             <li>Settings: background blur, the Cue's colour and DJ Lock's colour.</li>
-            <li>The Tango Library's columns (year, BPM, genre…) can be dragged into another order.</li>
-            <li>A song that lacks a label (orchestra, year or genre) carries a mark that says which.</li>
-            <li>The like button is back on the Deck (not under DJ Lock) and is on the Cue Deck.</li>
+            <li>The Tango Library's columns can be dragged into another order.</li>
           </ul>
           <h3>Known in this version</h3>
           <ul class="notes plain">
-            <li>Nothing is listed for this version.</li>
+            <li>Some tango songs may not show if the app cannot read their file, and it does not say so yet.</li>
+            <li>The manual and the install guide describe Beta 1, in English.</li>
+            <li>Comparing by sound takes a few minutes for a large library.</li>
           </ul>
         </section>
 
@@ -169,7 +179,7 @@
   <div class="wrap foot-in">
     <a class="brand" href="index.html"><i></i>La Tangoteca</a>
     <span>A music library made for tango.</span>
-    <span>Beta 1.5 · 1.0.0-beta.1.5</span>
+    <span>Beta 2 · 1.0.0-beta.2</span>
   </div>
 </footer>
 
