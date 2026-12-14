@@ -74,22 +74,24 @@
              service's private store, which answers only a signed-in person whose email is on the
              invited list (supabase/downloads.sql). The page fetches it in pieces with that
              person's own session and checks each piece before handing over one file. -->
-        <section class="acct-sec" id="download" data-version="1.0.0-beta.2">
+        <section class="acct-sec" id="download" data-version="1.0.0-beta.2.1" data-update-before="2026-12-14T22:33:18.091Z" data-replaces="La Tangoteca Beta 2">
           <h2>Your download</h2>
           <div class="dl">
             <div>
-              <p class="dl-name">La Tangoteca Beta 2</p>
+              <p class="dl-name">La Tangoteca Beta 2.1</p>
               <dl class="spec">
-                <dt>Version</dt><dd>1.0.0-beta.2, built 9 December 2026</dd>
+                <dt>Version</dt><dd>1.0.0-beta.2.1, built 14 December 2026</dd>
                 <dt>Needs</dt><dd>A Mac with Apple Silicon, macOS 12 or later</dd>
                 <dt>Size</dt><dd>144 MB</dd>
               </dl>
             </div>
             <div class="dl-acts">
-              <button type="button" class="btn go" id="dl-go" hidden>Download Beta 2</button>
+              <button type="button" class="btn go" id="dl-go" hidden>Download Beta 2.1</button>
               <a class="plainlink" href="help/installing.pdf">How to install</a>
             </div>
           </div>
+          <!-- only for a person whose account was there before this version: they have the app already -->
+          <p class="dl-wait" id="dl-update" hidden>You already have La Tangoteca. This brings it up to Beta 2.1: your library, your playlists and your settings are kept. It is the last update from this page. After it, the app updates itself.</p>
           <div class="dl-run" id="dl-run" hidden>
             <div class="dl-track" id="dl-track" role="progressbar" aria-label="Download" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="dl-fill"></span></div>
             <div class="dl-line"><span id="dl-count" aria-live="off"></span><button type="button" class="linkbtn" id="dl-stop">Cancel</button></div>
@@ -100,29 +102,17 @@
         </section>
 
         <section class="acct-sec" id="try">
-          <h2>What to try in Beta 2</h2>
+          <h2>What to try in Beta 2.1</h2>
           <p class="sec-lede">The new things in this version. These are the ones I most want to hear about.</p>
           <ul class="notes">
-            <li><b>The Archive is one list.</b> At the top you choose what to see: Needs attention, Quarantine, Repeated or All music. A chosen song is fixed in the Archive's inspector (orchestra, genre, year and where it lives); several ticked songs get an orchestra, a genre or a place together.</li>
-            <li><b>Repeated songs.</b> Songs with the same orchestra, title and singer. "Compare by sound" says which are one recording; then you keep the one you want, or keep them all. What you hide can be brought back.</li>
-            <li>Import is a space of its own, with Import and Quick import.</li>
-            <li><b>The mark on a song that lacks something.</b> It says what is missing as soon as the pointer is on it, and a click takes you to that song in the Archive.</li>
-            <li>Every song can be edited in its info window. That includes the Library's songs and cortinas; the file is never touched.</li>
-            <li><b>The Library: a third place.</b> It holds the music that is neither tango nor a cortina.</li>
-            <li><b>Cue: a second Deck and a second queue.</b> They are heard in your headphones. The Room | Cue switch (key C) changes the Deck and the queue; the headphones on a song's row play it in the Cue. The Cortinas Lab is heard through the Cue.</li>
-            <li>If the Cue and the room use the same output, starting one stops the other. With DJ Lock on and the same output, the Cue is off.</li>
-            <li>Both Decks have their settings button, larger. The Cue's chooses its output and Normalize.</li>
-            <li><b>Playlists can be kept in named sections.</b> Sections and the playlists between them are moved by dragging.</li>
-            <li><b>Hints: a small window.</b> It says what is special about the part of the app you are in.</li>
-            <li>A song can keep its own equalizer setting. Normalize shows how far it moves the song that is playing.</li>
-            <li>Creation mode: the Library, the Tandas, the queue and the Deck at once. Playlists have one too.</li>
-            <li><b>Playlists from a right-click.</b> "Add to playlist…" has a search box and "Create new playlist".</li>
-            <li>Recording the night: a click on the mark in the queue opens its menu. The Set Log is open.</li>
-            <li>Settings: background blur, the Cue's colour and DJ Lock's colour.</li>
-            <li>The Tango Library's columns can be dragged into another order.</li>
+            <li><b>The app updates itself.</b> When it opens and there is a newer version, a window says what changed. You choose to download it, and you choose when to restart. With "Later", it asks again the next time you open the app.</li>
+            <li><b>An update never interrupts.</b> While music plays or DJ Lock is on, no window opens and the app does not restart.</li>
+            <li>Settings › System: "Check for updates".</li>
+            <li>The Deck says when the sound output does not answer: a notice, the settings button in red and a line under the chosen output. It also says when it is back.</li>
           </ul>
           <h3>Known in this version</h3>
           <ul class="notes plain">
+            <li>The update inside the app was tried on one Mac only. If it ever fails, the download on the website is still there.</li>
             <li>Some tango songs may not show if the app cannot read their file, and it does not say so yet.</li>
             <li>The manual and the install guide describe Beta 1, in English.</li>
             <li>Comparing by sound takes a few minutes for a large library.</li>
@@ -179,7 +169,7 @@
   <div class="wrap foot-in">
     <a class="brand" href="index.html"><i></i>La Tangoteca</a>
     <span>A music library made for tango.</span>
-    <span>Beta 2 · 1.0.0-beta.2</span>
+    <span>Beta 2.1 · 1.0.0-beta.2.1</span>
   </div>
 </footer>
 

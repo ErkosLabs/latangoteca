@@ -123,7 +123,7 @@
       async me() {
         const u = await user()
         const { data } = await sb.from('profiles').select('display_name, role').eq('id', u.id).maybeSingle()
-        return { name: data?.display_name || '', email: u.email, role: data?.role || 'user' }
+        return { name: data?.display_name || '', email: u.email, role: data?.role || 'user', created: u.created_at || null }
       },
       async reports() {
         const u = await user()
@@ -275,6 +275,12 @@
       try { list = await api.release(sec.dataset.version) } catch { list = null }
       if (!list) { waitLine.textContent = 'This version is not here to download yet.'; return }
       show(waitLine, false); show(go)
+      // "Update" for a person who has the app already, once: an account that was there before this
+      // version was published (the date is written into the page by the build; see site/build.mjs).
+      // The file and what is done with it are the same; the words are theirs. In the sample, ?update=1.
+      const before = sec.dataset.updateBefore
+      const hasApp = SAMPLE ? /[?&]update=1/.test(location.search) : !!before && !!me.created && new Date(me.created) < new Date(before)
+      if (hasApp) { go.textContent = go.textContent.replace(/^Download/, 'Update to'); show($('dl-update')) }
       const mb = n => Math.round(n / 1e6)
       let stop = null
       const progress = got => {
@@ -308,7 +314,9 @@
           document.body.append(link); link.click(); link.remove()
           setTimeout(() => URL.revokeObjectURL(link.href), 120000)
           show(run, false)
-          say(done, `${list.file} is saved where your browser keeps downloads. Open it, drag La Tangoteca to Applications, and open it from there.`)
+          say(done, hasApp
+            ? `${list.file} is saved where your browser keeps downloads. Quit La Tangoteca, open the file, drag La Tangoteca to Applications, and open it from there.${sec.dataset.replaces ? ` The older app, "${sec.dataset.replaces}", can go to the Trash.` : ''}`
+            : `${list.file} is saved where your browser keeps downloads. Open it, drag La Tangoteca to Applications, and open it from there.`)
         } catch (e) {
           show(run, false)
           if (e.name !== 'AbortError') say(err, e.message || 'The download did not finish. Try again.')
